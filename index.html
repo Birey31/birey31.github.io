@@ -16,8 +16,8 @@
     </script>
 
     <style>
-        :root { --bg-color: #F1F3F5; --text-color: #000000; }
-        * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+        :root { --bg-color: #ffffff; --text-color: #000000; }
+- { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
         body { background-color: var(--bg-color); color: var(--text-color); font-family: "Courier New", Courier, monospace; height: 100vh; overflow: hidden; display: flex; flex-direction: column; }
 
         /* --- LOGO & HEADER --- */
@@ -95,7 +95,8 @@
 }
 
         /* --- ÜST ORTA NAV --- */
-        nav#main-nav { position: fixed; top: 55px; left: 50%; transform: translateX(-50%); display: flex; gap: 40px; z-index: 1000; }
+        nav#main-nav { position: fixed; top: 55px; left: 50%; transform: translateX(-50%); display: none; gap: 40px; z-index: 1000; }
+        body.menu-visible nav#main-nav { display: flex; }
         .nav-link { text-decoration: none; color: var(--text-color); font-size: 13px; text-transform: lowercase; cursor: pointer; opacity: 0.6; transition: 0.3s; letter-spacing: 1px; }
         .nav-link:hover { opacity: 1; }
         .nav-link.active { opacity: 1; font-weight: bold; border-bottom: 1px solid #000; }
@@ -231,6 +232,7 @@
         let cart = [];
 
         function loadProducts(cat, e) {
+            document.body.classList.add('menu-visible');
             const pool = document.getElementById('mainPool');
             pool.innerHTML = `<div class="products-grid">` + (productsData[cat] || []).map(p => {
                 if(p.isEmpty) return `<div></div>`;
@@ -241,10 +243,15 @@
             }).join('') + `</div>`;
             document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
             if(e) e.target.classList.add('active');
+            else {
+                const firstLink = document.querySelector(`.nav-link[onclick*="'${cat}'"]`);
+                if (firstLink) firstLink.classList.add('active');
+            }
             closeAllPanels();
         }
 
         function showLandingImage() {
+            document.body.classList.remove('menu-visible');
             document.getElementById('mainPool').innerHTML = `<img src="media/sanat.webp" style="width:100%; height:100%; object-fit:cover; cursor:pointer;" onclick="loadProducts('tops')">`;
             document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
         }
