@@ -372,6 +372,9 @@
                 }
             } catch (err) { alert("hata oluştu."); }
         }
+        if (window.location.pathname.endsWith("/index.html")) {
+    window.history.replaceState({}, "", "/");
+}
 
         window.onload = showLandingImage;
     </script>
