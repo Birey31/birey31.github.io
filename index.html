@@ -111,7 +111,7 @@
         .menu-trigger span { width: 25px; height: 1.5px; background: #000; transition: 0.3s; }
 
         /* --- SOL BİLGİ SIDEBAR --- */
-        .info-sidebar { position: fixed; top: 115px; left: -300px; width: 260px; height: calc(100vh - 180px); background: #fff; border-right: 1px solid rgba(0,0,0,0.05); transition: 0.4s ease; z-index: 2000; padding: 40px; display: flex; flex-direction: column; gap: 20px; }
+        .info-sidebar { position: fixed; top: 115px; left: -300px; width: 260px; height: calc(100vh - 180px); background: #fff; transition: 0.4s ease; z-index: 2000; padding: 40px; display: flex; flex-direction: column; gap: 20px; }
         .info-sidebar.active { left: 0; }
         .sidebar-link { text-decoration: none; color: #000; font-size: 11px; text-transform: lowercase; opacity: 0.5; cursor: pointer; transition: 0.3s; }
         .sidebar-link:hover { opacity: 1; padding-left: 5px; }
@@ -128,7 +128,7 @@
         /* --- MODALS & CART PANEL --- */
         #infoPool, #productDetailPool, #checkoutPool { position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%) scale(0.95); width: 80%; height: 75%; background: #fff; border: 1px solid #000; z-index: 3000; display: none; opacity: 0; transition: 0.3s; overflow: hidden; }
         #infoPool.active, #productDetailPool.active, #checkoutPool.active { display: flex; opacity: 1; transform: translate(-50%, -50%) scale(1); }
-        .side-cart { position: fixed; top: 0; right: -400px; width: 350px; height: 100vh; background: #fff; border-left: 1px solid #000; transition: 0.4s; z-index: 2000; padding: 30px; display: flex; flex-direction: column; }
+        .side-cart { position: fixed; top: 0; right: -400px; width: 350px; height: 100vh; background: #fff; transition: 0.4s; z-index: 2000; padding: 30px; display: flex; flex-direction: column; }
         .side-cart.active { right: 0; }
         #globalOverlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.1); z-index: 1500; display: none; backdrop-filter: blur(2px); }
         #globalOverlay.active { display: block; }
